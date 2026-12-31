@@ -1,0 +1,25 @@
+name: Approve a pull request
+
+# Only for the video's test repo. Never add it to a real one: it approves without anyone reading the changes.
+on:
+  workflow_dispatch:
+    inputs:
+      pull-request:
+        description: The pull request's number
+        required: true
+        type: number
+
+permissions:
+  pull-requests: write
+
+jobs:
+  approve:
+    name: Approve it
+    runs-on: ubuntu-latest
+    steps:
+      - name: Approve
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PULL_REQUEST: ${{ inputs.pull-request }}
+        run: gh pr review "$PULL_REQUEST" --approve --body 'Looks good.'
